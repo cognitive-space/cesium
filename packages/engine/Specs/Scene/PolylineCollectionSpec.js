@@ -10,6 +10,7 @@ import {
   Material,
   PolylineCollection,
   SceneMode,
+  SplitDirection,
 } from "../../index.js";
 
 import createScene from "../../../../Specs/createScene.js";
@@ -51,6 +52,7 @@ describe(
       expect(p.material.uniforms.color).toEqual(new Color(1.0, 1.0, 1.0, 1.0));
       expect(p.id).not.toBeDefined();
       expect(p.loop).toEqual(false);
+      expect(p.splitDirection).toEqual(SplitDirection.NONE);
     });
 
     it("explicitly constructs a polyline", function () {
@@ -66,6 +68,7 @@ describe(
         width: 2,
         material: material,
         id: "id",
+        splitDirection: SplitDirection.LEFT,
       });
 
       expect(p.show).toEqual(false);
@@ -83,6 +86,7 @@ describe(
         material.uniforms.outlineWidth,
       );
       expect(p.id).toEqual("id");
+      expect(p.splitDirection).toEqual(SplitDirection.LEFT);
     });
 
     it("sets polyline properties", function () {
@@ -97,6 +101,7 @@ describe(
       p.loop = true;
       p.width = 2;
       p.material = material;
+      p.splitDirection = SplitDirection.RIGHT;
 
       expect(p.show).toEqual(false);
       expect(p.positions[0]).toEqual(new Cartesian3(1.0, 2.0, 3.0));
@@ -112,6 +117,7 @@ describe(
       expect(p.material.uniforms.outlineWidth).toEqual(
         material.uniforms.outlineWidth,
       );
+      expect(p.splitDirection).toEqual(SplitDirection.RIGHT);
     });
 
     it("constructor sets loop only when number of positions is greater than 2", function () {

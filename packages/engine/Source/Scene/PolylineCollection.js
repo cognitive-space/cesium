@@ -45,6 +45,7 @@ const MATERIAL_INDEX = Polyline.MATERIAL_INDEX;
 //When it does, we need to recreate the indicesBuffer.
 const POSITION_SIZE_INDEX = Polyline.POSITION_SIZE_INDEX;
 const DISTANCE_DISPLAY_CONDITION = Polyline.DISTANCE_DISPLAY_CONDITION;
+const SPLIT_DIRECTION_INDEX = Polyline.SPLIT_DIRECTION_INDEX;
 const NUMBER_OF_PROPERTIES = Polyline.NUMBER_OF_PROPERTIES;
 
 const attributeLocations = {
@@ -392,6 +393,11 @@ function createBatchTable(collection, context) {
       componentDatatype: ComponentDatatype.FLOAT,
       componentsPerAttribute: 2,
     },
+    {
+      functionName: "batchTable_getSplitDirection",
+      componentDatatype: ComponentDatatype.FLOAT,
+      componentsPerAttribute: 1,
+    },
   ];
 
   collection._batchTable = new BatchTable(
@@ -529,6 +535,14 @@ PolylineCollection.prototype.update = function (frameState) {
               polyline._index,
               4,
               nearFarCartesian,
+            );
+          }
+
+          if (properties[SPLIT_DIRECTION_INDEX]) {
+            this._batchTable.setBatchedAttribute(
+              polyline._index,
+              5,
+              polyline._splitDirection,
             );
           }
         }
@@ -1531,6 +1545,11 @@ PolylineBucket.prototype.write = function (
       batchTable.setBatchedAttribute(polylineBatchIndex, 2, high);
       batchTable.setBatchedAttribute(polylineBatchIndex, 3, low);
       batchTable.setBatchedAttribute(polylineBatchIndex, 4, nearFarCartesian);
+      batchTable.setBatchedAttribute(
+        polylineBatchIndex,
+        5,
+        polyline._splitDirection,
+      );
     }
   }
 };

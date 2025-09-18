@@ -3,9 +3,12 @@ uniform vec4 u_highlightColor;
 #endif
 
 in vec2 v_st;
+in float v_splitDirection;
 
 void main()
 {
+    if (v_splitDirection < 0.0 && gl_FragCoord.x > czm_splitPosition) discard;
+    if (v_splitDirection > 0.0 && gl_FragCoord.x < czm_splitPosition) discard;
     czm_materialInput materialInput;
 
     vec2 st = v_st;

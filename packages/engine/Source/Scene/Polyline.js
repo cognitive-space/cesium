@@ -9,6 +9,7 @@ import DistanceDisplayCondition from "../Core/DistanceDisplayCondition.js";
 import Matrix4 from "../Core/Matrix4.js";
 import PolylinePipeline from "../Core/PolylinePipeline.js";
 import Material from "./Material.js";
+import SplitDirection from "./SplitDirection.js";
 
 /**
  * <div class="notice">
@@ -29,6 +30,7 @@ import Material from "./Material.js";
  * @privateParam {Cartesian3[]} [options.positions] The positions.
  * @privateParam {object} [options.id] The user-defined object to be returned when this polyline is picked.
  * @privateParam {DistanceDisplayCondition} [options.distanceDisplayCondition] The condition specifying at what distance from the camera that this polyline will be displayed.
+ * @privateParam {SplitDirection} [options.splitDirection] The {@link SplitDirection} split property.
  * @privateParam {PolylineCollection} polylineCollection The renderable polyline collection.
  *
  * @see PolylineCollection
@@ -41,6 +43,7 @@ function Polyline(options, polylineCollection) {
   this._width = options.width ?? 1.0;
   this._loop = options.loop ?? false;
   this._distanceDisplayCondition = options.distanceDisplayCondition;
+  this._splitDirection = options.splitDirection ?? SplitDirection.NONE;
 
   this._material = options.material;
   if (!defined(this._material)) {
@@ -102,7 +105,8 @@ const WIDTH_INDEX = (Polyline.WIDTH_INDEX = 2);
 const MATERIAL_INDEX = (Polyline.MATERIAL_INDEX = 3);
 const POSITION_SIZE_INDEX = (Polyline.POSITION_SIZE_INDEX = 4);
 const DISTANCE_DISPLAY_CONDITION = (Polyline.DISTANCE_DISPLAY_CONDITION = 5);
-const NUMBER_OF_PROPERTIES = (Polyline.NUMBER_OF_PROPERTIES = 6);
+const SPLIT_DIRECTION_INDEX = (Polyline.SPLIT_DIRECTION_INDEX = 6);
+const NUMBER_OF_PROPERTIES = (Polyline.NUMBER_OF_PROPERTIES = 7);
 
 function makeDirty(polyline, propertyChanged) {
   ++polyline._propertiesChanged[propertyChanged];
@@ -352,6 +356,24 @@ Object.defineProperties(Polyline.prototype, {
           this._distanceDisplayCondition,
         );
         makeDirty(this, DISTANCE_DISPLAY_CONDITION);
+      }
+    },
+  },
+
+  /**
+   * Gets or sets the {@link SplitDirection} split property.
+   * @memberof Polyline.prototype
+   * @type {SplitDirection}
+   * @default {@link SplitDirection.NONE}
+   */
+  splitDirection: {
+    get: function () {
+      return this._splitDirection;
+    },
+    set: function (value) {
+      if (this._splitDirection !== value) {
+        this._splitDirection = value;
+        makeDirty(this, SPLIT_DIRECTION_INDEX);
       }
     },
   },

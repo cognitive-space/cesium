@@ -46,6 +46,7 @@
         const viewer = new Cesium.Viewer("cesiumContainer");
         const points = viewer.scene.primitives.add(new Cesium.PointPrimitiveCollection());
         const billboards = viewer.scene.primitives.add(new Cesium.BillboardCollection());
+        const polylines = viewer.scene.primitives.add(new Cesium.PolylineCollection());
 
         function testPoints() {
           Sandcastle.declare(testPoints);
@@ -109,6 +110,46 @@
           });
         }
 
+        function testPolylines() {
+          Sandcastle.declare(testPolylines);
+
+          // Red polyline - LEFT only
+          polylines.add({
+            positions: Cesium.Cartesian3.fromDegreesArray([
+              -75.0, 45.0, -80.0, 50.0, -85.0, 45.0,
+            ]),
+            width: 8.0,
+            material: Cesium.Material.fromType("Color", {
+              color: Cesium.Color.RED,
+            }),
+            splitDirection: Cesium.SplitDirection.LEFT,
+          });
+
+          // Blue polyline - RIGHT only
+          polylines.add({
+            positions: Cesium.Cartesian3.fromDegreesArray([
+              -75.0, 30.0, -80.0, 25.0, -85.0, 30.0,
+            ]),
+            width: 8.0,
+            material: Cesium.Material.fromType("Color", {
+              color: Cesium.Color.BLUE,
+            }),
+            splitDirection: Cesium.SplitDirection.RIGHT,
+          });
+
+          // Green polyline - BOTH sides
+          polylines.add({
+            positions: Cesium.Cartesian3.fromDegreesArray([
+              -75.0, 37.5, -80.0, 32.5, -85.0, 37.5,
+            ]),
+            width: 8.0,
+            material: Cesium.Material.fromType("Color", {
+              color: Cesium.Color.GREEN,
+            }),
+            splitDirection: Cesium.SplitDirection.NONE,
+          });
+        }
+
         // Sync the position of the slider with the split position
         const slider = document.getElementById("slider");
         viewer.scene.splitPosition = slider.offsetLeft / slider.parentElement.offsetWidth;
@@ -161,12 +202,20 @@
               Sandcastle.highlight(testBillboards);
             },
           },
+          {
+            text: "Polylines",
+            onselect: function () {
+              testPolylines();
+              Sandcastle.highlight(testPolylines);
+            },
+          },
         ]);
 
         Sandcastle.reset = function () {
           viewer.entities.removeAll();
           points.removeAll();
           billboards.removeAll();
+          polylines.removeAll();
         }; //Sandcastle_End
         Sandcastle.finishedLoading();
       };

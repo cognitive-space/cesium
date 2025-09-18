@@ -16,6 +16,7 @@ out vec2  v_st;
 out float v_width;
 out vec4 v_pickColor;
 out float v_polylineAngle;
+out float v_splitDirection;
 
 void main()
 {
@@ -34,6 +35,7 @@ void main()
     }
 
     vec4 pickColor = batchTable_getPickColor(batchTableIndex);
+    float splitDirection = batchTable_getSplitDirection(batchTableIndex);
 
     vec4 p, prev, next;
     if (czm_morphTime == 1.0)
@@ -100,4 +102,5 @@ void main()
     v_width = width;
     v_pickColor = pickColor;
     v_polylineAngle = polylineAngle;
+    v_splitDirection = splitDirection;
 }

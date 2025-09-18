@@ -14,6 +14,7 @@
 #### Additions :tada:
 
 - Adds an async factory method for the Material class that allows callers to wait on resource loading. [#10566](https://github.com/CesiumGS/cesium/issues/10566)
+- Added `splitDirection` property support for polylines to enable split-screen rendering functionality.
 
 ## 1.133.1 - 2025-09-08
 
